@@ -1,0 +1,66 @@
+BILLING KNOWLEDGE BASE
+
+1. Billing Cycles
+
+Standard billing cycle: Monthly
+Billing date: Same day each month as signup date
+Invoice generation: Automated on billing date
+Payment due date: 30 days after invoice date
+
+2. Payment Methods
+
+Accepted payment methods:
+- Credit card (Visa, Mastercard, American Express)
+- Debit card
+- Bank transfer (ACH in USA)
+- Wire transfer
+
+3. Subscription Plans
+
+Free Plan:
+- $0/month
+- 1,000 API requests/month
+- Basic support
+- Community access
+
+Professional Plan:
+- $99/month
+- 100,000 API requests/month
+- Email support (24hr response)
+- Advanced analytics
+
+Enterprise Plan:
+- Custom pricing
+- Unlimited API requests
+- Dedicated support
+- SLA guarantees
+
+4. Invoice and Billing Issues
+
+Late Payment:
+- Service may be suspended after 7 days of non-payment
+- Contact billing@support.com for payment plans
+
+Billing Disputes:
+- Email billing@support.com with invoice number
+- Disputes must be filed within 30 days of invoice date
+- Include transaction ID and reason for dispute
+
+Refunds:
+- Refund eligibility depends on plan type
+- Free tier: No refunds
+- Paid plans: Pro-rata refunds for cancellation
+- Contact billing@support.com within 30 days
+
+5. Usage and Overages
+
+Usage tracking: Real-time dashboard available
+Overage charges: $0.01 per additional 100 requests
+Alerts: Email notifications at 80%, 100%, and 120% of limit
+
+6. Downgrade/Upgrade
+
+Plan changes: Effective immediately
+Billing adjustment: Pro-rata credits or charges applied
+Downgrade: No penalty, immediate effect
+Upgrade: Charge difference for remaining billing period

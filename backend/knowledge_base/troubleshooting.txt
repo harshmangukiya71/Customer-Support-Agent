@@ -1,0 +1,97 @@
+TROUBLESHOOTING KNOWLEDGE BASE
+
+1. API Connection Issues
+
+Connection refused:
+- Check if service is running
+- Verify correct host and port
+- Ensure firewall allows connection
+- Check network connectivity (ping)
+
+Connection timeout:
+- Increase timeout value
+- Check network latency
+- Verify service performance (not overloaded)
+- Review firewall rules for throttling
+
+DNS resolution failed:
+- Check if hostname is correct
+- Verify DNS settings
+- Test with IP address directly
+- Check DNS propagation (nslookup)
+
+2. Authentication Problems
+
+401 Unauthorized:
+- Verify access token is not expired
+- Check token format in Authorization header
+- Ensure token includes "Bearer " prefix
+- Verify token wasn't revoked
+
+403 Forbidden:
+- Confirm user has required permissions
+- Check role-based access control (RBAC) settings
+- Verify API key has necessary scopes
+- Contact admin to grant permissions
+
+Invalid credentials:
+- Verify username and password (case-sensitive)
+- Confirm account is not locked
+- Reset password if forgotten
+- Check if account is in correct organization
+
+3. Rate Limiting
+
+429 Too Many Requests:
+- Implement exponential backoff
+- Cache responses when possible
+- Reduce request frequency
+- Request rate limit increase (contact support)
+
+How to handle rate limits:
+- Check X-RateLimit-* headers in response
+- Implement queue for requests
+- Use webhooks instead of polling
+- Contact support for dedicated connection
+
+4. Performance Issues
+
+Slow response times:
+- Check network latency (ping server)
+- Profile application code
+- Review database query performance
+- Check for resource exhaustion
+
+High error rates:
+- Check service logs
+- Verify database connectivity
+- Monitor resource utilization (CPU, memory)
+- Review recent code changes
+
+High latency:
+- Use CDN for static content
+- Implement caching layer
+- Optimize database queries
+- Check network distance to server
+
+5. Data Consistency
+
+Data corruption:
+- Check for concurrent write conflicts
+- Verify transaction isolation level
+- Review application logs
+- Contact support for recovery options
+
+Missing data:
+- Verify deletion wasn't accidental
+- Check if data exists in backups
+- Review audit logs for changes
+- Contact support for data recovery
+
+6. Common Error Codes and Solutions
+
+400 Bad Request: Verify request format and required fields
+402 Payment Required: Update billing information
+404 Not Found: Verify resource ID and endpoint URL
+500 Internal Server Error: Check server logs, retry after 1 minute
+503 Service Unavailable: Service is down, check status page, retry later

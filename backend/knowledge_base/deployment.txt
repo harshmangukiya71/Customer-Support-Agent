@@ -1,0 +1,90 @@
+DEPLOYMENT KNOWLEDGE BASE
+
+1. Deployment Environments
+
+Development:
+- For local testing and development
+- No uptime SLA
+- Full access to all features
+- Suitable for integration testing
+
+Staging:
+- Pre-production environment
+- Mirrors production configuration
+- Used for final testing before release
+- Limited team access
+
+Production:
+- Live customer environment
+- 99.9% uptime SLA
+- Monitored 24/7
+- Change management required
+
+2. Deployment Process
+
+Pre-deployment checklist:
+- Code review completed and approved
+- All tests passing (unit, integration, e2e)
+- Security scan passed
+- Database migrations tested
+- Rollback plan documented
+
+Deployment steps:
+1. Tag release in Git
+2. Run automated test suite
+3. Build Docker image
+4. Push to container registry
+5. Update deployment manifest
+6. Apply changes to cluster
+7. Run smoke tests
+8. Monitor metrics and logs
+
+3. Docker Deployment
+
+Build Docker image:
+- docker build -t myapp:v1.0.0 .
+- Ensure Dockerfile follows best practices
+- Use specific base image versions
+
+Push to registry:
+- docker tag myapp:v1.0.0 registry.example.com/myapp:v1.0.0
+- docker push registry.example.com/myapp:v1.0.0
+
+4. Kubernetes Deployment
+
+Deploy to cluster:
+- kubectl apply -f deployment.yaml
+- Monitor rollout: kubectl rollout status deployment/myapp
+- Check pod status: kubectl get pods
+
+Service exposure:
+- Internal: ClusterIP service
+- External: LoadBalancer or Ingress
+- Configure DNS records
+
+5. Database Migration
+
+Before deployment:
+- Test migration on staging database
+- Create backup of production database
+- Plan maintenance window if needed
+
+Safe migration:
+1. Deploy new code (backward compatible)
+2. Run migration script
+3. Verify data integrity
+4. Rollback procedure ready
+
+6. Monitoring and Rollback
+
+Monitor deployment:
+- Check error rates
+- Monitor response times
+- Watch resource utilization
+- Review application logs
+
+Rollback procedure:
+- kubectl rollout undo deployment/myapp
+- Or deploy previous Docker image
+- Verify application health
+- Analyze what went wrong

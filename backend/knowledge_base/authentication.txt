@@ -1,0 +1,56 @@
+AUTHENTICATION KNOWLEDGE BASE
+
+1. HTTP Status Codes
+
+401 Unauthorized: Access token is invalid or expired
+403 Forbidden: User lacks permissions
+400 Bad Request: Malformed request
+
+2. Token Management
+
+Access Tokens:
+- Short-lived (15 minutes default)
+- Included in Authorization header: Bearer {token}
+- Validates user identity and permissions
+
+Refresh Tokens:
+- Long-lived (7 days default)
+- Used to obtain new access tokens
+- Should be stored securely
+- Never included in API requests directly
+
+3. Authentication Flow
+
+Step 1: User provides credentials (username/password)
+Step 2: System validates credentials
+Step 3: System returns access token and refresh token
+Step 4: Client includes access token in API requests
+Step 5: When access token expires, use refresh token to get a new one
+
+4. API Key Authentication
+
+API keys are permanent credentials tied to service accounts
+Available in developer portal under "API Keys" section
+Can be regenerated to revoke old keys
+Should be treated as sensitive as passwords
+
+5. Common Issues and Solutions
+
+401 Errors:
+- Token has expired: Use refresh token endpoint
+- Token is malformed: Verify token format in Authorization header
+- Clock skew: Verify server time synchronization
+- Invalid credentials: Check username/password
+
+Token Refresh:
+- POST /auth/refresh with refresh_token in body
+- Returns new access token
+- Automatically triggered when token expires
+
+6. Security Best Practices
+
+- Store tokens securely (never in plain text)
+- Use HTTPS for all authentication endpoints
+- Implement token rotation
+- Set appropriate token expiration times
+- Validate tokens on every request

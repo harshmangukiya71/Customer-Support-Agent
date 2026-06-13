@@ -1,0 +1,86 @@
+ACCOUNT MANAGEMENT KNOWLEDGE BASE
+
+1. Account Setup
+
+Creating an account:
+- Visit https://app.example.com/signup
+- Provide email, password (min 12 chars), organization name
+- Verify email address within 24 hours
+- Complete profile setup
+
+Profile setup includes:
+- Full name
+- Phone number (optional)
+- Organization details
+- Default timezone
+- Notification preferences
+
+2. Profile Management
+
+Update profile:
+- Login to account
+- Navigate to Settings > Profile
+- Modify any field
+- Click Save
+
+Change email:
+- Go to Settings > Account > Change Email
+- Enter new email
+- Click verification link in confirmation email
+- Old email becomes backup email
+
+Change password:
+- Settings > Security > Change Password
+- Provide current password
+- Enter new password (min 12 chars, mixed case + numbers + symbols)
+- Changes take effect immediately
+
+3. Organization Management
+
+Add team members:
+- Settings > Team > Invite Members
+- Enter email addresses
+- Assign roles (Admin, Developer, Viewer)
+- Invitations sent automatically
+- Invitees have 7 days to accept
+
+Remove team members:
+- Settings > Team > Members
+- Click Remove next to member
+- Access revoked immediately
+
+4. API Keys and Credentials
+
+Create API key:
+- Settings > API Keys > Generate New Key
+- Copy key immediately (cannot be retrieved later)
+- Assign permissions (read, write, admin)
+- Set expiration date
+
+Delete API key:
+- Settings > API Keys
+- Click Delete next to key
+- Confirmation required
+- Access revoked immediately
+
+5. Two-Factor Authentication (2FA)
+
+Enable 2FA:
+- Settings > Security > Enable 2FA
+- Use authenticator app (Google Auth, Authy)
+- Scan QR code
+- Enter 6-digit code to confirm
+- Save backup codes in secure location
+
+Disable 2FA:
+- Settings > Security > Disable 2FA
+- Requires current password
+- Takes effect immediately
+
+6. Account Deletion
+
+Delete account:
+- Settings > Account > Delete Account
+- Requires password confirmation
+- All data permanently deleted (cannot be recovered)
+- 30-day grace period before permanent deletion
