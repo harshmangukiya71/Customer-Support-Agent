@@ -5,17 +5,102 @@ An AI-powered customer support system that detects user personas, retrieves rele
 ## 🎯 Architecture Overview
 
 ```
-User Query
-    ↓
-Persona Detection (LLM Classifier)
-    ↓
-Knowledge Retrieval (FAISS + Semantic Chunking)
-    ↓
-Response Generation (Persona-Adaptive)
-    ↓
-Escalation Check
-    ↓
-Response / Escalation to Human
+┌─────────────────────┐
+│    User Message     │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ FastAPI Backend API │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Persona Detection   │
+│                     │
+│ • Technical Expert  │
+│ • Frustrated User   │
+│ • Business Executive│
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────────────────┐
+│ Hybrid Retrieval Layer          │
+│                                 │
+│ • BM25 Retrieval                │
+│ • Vector Retrieval              │
+└──────────┬──────────────────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ RRF Fusion          │
+│ (Rank Aggregation)  │
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ Cross Encoder       │
+│ Re-ranking          │
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ Top Relevant        │
+│ Knowledge Chunks    │
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ OpenAI GPT          │
+│ Response Generation │
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ Tone Adaptation     │
+│                     │
+│ Technical Expert    │
+│ → Detailed          │
+│                     │
+│ Frustrated User     │
+│ → Empathetic        │
+│                     │
+│ Business Executive  │
+│ → Concise           │
+└──────────┬──────────┘
+           │
+           ▼
+
+┌─────────────────────┐
+│ Escalation Manager  │
+└──────────┬──────────┘
+           │
+     ┌─────┴─────┐
+     │           │
+     ▼           ▼
+
+Resolved     Escalate
+     │           │
+     │           ▼
+
+     │   ┌─────────────────────┐
+     │   │ Context Handoff     │
+     │   │                     │
+     │   │ • Persona           │
+     │   │ • Conversation      │
+     │   │ • Retrieved KB      │
+     │   │ • Escalation Reason │
+     │   └─────────┬───────────┘
+     │             │
+     ▼             ▼
+
+ User Response   Human Agent
 ```
 
 ## 🚀 Features
