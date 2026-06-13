@@ -13,6 +13,7 @@ import asyncio
 load_dotenv()
 
 # Import models
+# Note: rag_pipeline is now HybridRAGPipeline (BM25 + FAISS + RRF fusion)
 from models.rag import rag_pipeline
 from models.persona import init_persona_detector, persona_detector
 from models.response_generator import init_response_generator, response_generator
